@@ -1,0 +1,46 @@
+name: Live open market collection
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 21 * * *'
+  push:
+    paths:
+      - 'ANUA_Live_Market_Source.zip'
+      - '.github/workflows/live-market.yml'
+permissions:
+  contents: write
+concurrency:
+  group: live-market
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install locked dbt environment
+        run: |
+          unzip -q ANUA_Live_Market_Source.zip -d /tmp/anua-live
+          python -m pip install -r /tmp/anua-live/requirements.lock.txt
+          python /tmp/anua-live/step6/live/tests.py
+          python -m unittest discover -s /tmp/anua-live/step6/tests
+      - name: Retrieve actual public observations and build dbt
+        id: collect
+        continue-on-error: true
+        run: python /tmp/anua-live/step6/live/cloud_run.py "$PWD" "github-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Commit verified public records and source status
+        if: always() && steps.collect.outcome != 'skipped'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- live-history.json live-release.json live-health.json live-raw.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh actual open market observations"
+          git pull --rebase
+          git push
+      - name: Report failed collection
+        if: steps.collect.outcome == 'failure'
+        run: exit 1
