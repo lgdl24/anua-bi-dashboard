@@ -1,0 +1,36 @@
+name: Market dashboard daily check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 21 * * *'
+  push:
+    paths:
+      - '.github/workflows/market-daily.yml'
+      - 'ANUA_Monitoring_Source.zip'
+      - 'refresh_market.py'
+permissions:
+  contents: write
+concurrency:
+  group: market-daily
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check pipeline and approved aggregate
+        id: check
+        continue-on-error: true
+        env:
+          ANUA_APPROVED_RELEASE_URL: ${{ secrets.ANUA_APPROVED_RELEASE_URL }}
+        run: python3 refresh_market.py
+      - name: Publish health and verified aggregate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- cloud-health.json market-release.json
+          if ! git diff --cached --quiet; then git commit -m "Update market dashboard verification" && git push; fi
+      - name: Report failed feed
+        if: steps.check.outcome == 'failure'
+        run: exit 1
