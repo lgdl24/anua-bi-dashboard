@@ -51,3 +51,9 @@ Happy Endpoint 무료 자료는 자체 집계 및 시각화 공개가 허용되�
     python step6/live/review_benchmark.py /path/to/temporary-input step6/live/evidence/review_benchmark.json
 
 무료판의 다음 개정 시기는 보장되지 않는다. 지속 신규 리뷰의 정기 제공은 공급자의 유료 구독 또는 판매처 승인 피드 확보가 필요하다.
+
+### 아누아 한국몰의 실제 DOM 확인
+
+2026-12-08 공개 상세 페이지 https://anua.kr/article/review/4/181828/ 를 브라우저에서 열어 구조를 읽었다. 실제 본문은 #contents .xans-board-read-4 .detail .fr-view-article, 게시판 날짜는 같은 상세 영역의 span.txtNum, 상품 ID는 .information의 상품 상세 링크, 리뷰 ID는 /article/review/4/{id}/ 경로였다. 게시판 날짜 12/08과 네이버페이 원문 날짜 12/07이 달라 날짜의 출처를 구분한다. 별점은 확인되지 않아 NULL. DOM 확인은 1개 공개 페이지에 한정했다. 작성자 정보를 저장하지 않았다.
+
+승인된 내보내기는 ANUA_KR 설정의 format=anua_kr_articles로 받을 수 있다. 날짜별 inbox에 ANUA_KR.articles.json 배열을 놓고 각 객체에 같은 디렉터리의 html_file, 공식 상세 source_url, 공급자가 제공한 timezone 포함 revision을 넣는다. 파서는 확인된 실제 요소만 사용하며 구조가 달라지면 실패한다. 본문에서 날짜·리뷰 ID·상품 ID를 추출해 기존 NDJSON 원장에 연결한다. 현 단계에서는 실제 DOM 구조를 본 뒤 이에 맞춘 합성 HTML로 시험했고, 반복 자동 크롤링과 실제 리뷰 원문 적재는 권한 확보 이후로 남아 있다.
