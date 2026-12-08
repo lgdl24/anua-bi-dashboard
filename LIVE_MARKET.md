@@ -39,3 +39,15 @@ GitHub Actions의 Live open market collection은 동일 수집·dbt 모듈을 �
 - Google Product Review XML: https://developers.google.com/product-review-feeds/schema
 
 OBF 및 Open Prices의 선별 기록과 파생 카탈로그/가격 데이터는 ODbL로 제공한다. Wikimedia 관측 기록은 CC0이며 별도 원천 표기. 승인 판매처 비공개 자료나 리뷰 원문은 공개 데이터셋에 혼합하거나 배포하지 않는다.
+
+## 미국 Sephora 리뷰 교차 검증 — 2026년 11월 공개 표본
+
+Happy Endpoint 무료 자료는 자체 집계 및 시각화 공개가 허용되고 개별 원본 재배포가 금지된다. 총 1,500건에서 얼굴 스킨케어 8개 상품의 리뷰 400건(상품당 50건)을 분석했다. 아누아 리뷰와 섞지 않았다. 작성일은 2015-05-20~2026-09-28이고, 표본 방식상 날짜별 모집단 증가율을 해석할 수 없다. 집계 결과에서 point of view. PDRN·펩타이드 앰플은 별점 4~5점 43/50, 체험/대가 표기 35/50, 여부 미확인 1/50이다. 다음 분석에서 체험단·비체험 후기의 차이를 살펴볼 대상이다.
+
+짧은 영어 원문 24건을 프로젝트 AI 보조자가 기존 모델 출력 전에 별도로 읽고 분류했다. 기존 규칙 일치 4/24, VADER 기반 혼합 감성 포함 일치 12/24였다. 영문에서는 특히 복합 감성 구분 성능이 낮아 운영상의 정확도 목표를 충족하지 못했다. 수작업 독립 인간 검수는 아직 없다. 문장 단위 감성과 주제 태깅은 탐색 지표이며, 자동 감성 결과로 불만 증가를 단정하지 않는다.
+
+데이터 다운로드 방법 및 조건: https://huggingface.co/datasets/happyendpoint/sephora-us-product-reviews . reviews.csv, products.csv를 개인 임시 디렉터리에 다운로드한 뒤 vaderSentiment==3.3.2를 별도 설치하고 아래 명령을 실행한다. 원문과 개별 작성자 ID를 공개하지 않는다. 평가 재현용 표본은 원본 해시와 고정 시드를 사용한다.
+
+    python step6/live/review_benchmark.py /path/to/temporary-input step6/live/evidence/review_benchmark.json
+
+무료판의 다음 개정 시기는 보장되지 않는다. 지속 신규 리뷰의 정기 제공은 공급자의 유료 구독 또는 판매처 승인 피드 확보가 필요하다.
