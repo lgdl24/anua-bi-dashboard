@@ -3,6 +3,14 @@
 
 올영세일 4일·7일 비교의 결론이 달라지는 문제를 출발점으로, 마케팅·영업·SCM·재무가 공통의 릴리스와 데이터 품질 기준을 활용할 수 있도록 구축한 읽기 전용 BI 대시보드입니다.
 
+## 실데이터 2차 고도화
+
+[시장 변화 모니터링](https://lgdl24.github.io/anua-bi-dashboard/market.html) | [기존 후기 및 시험](https://lgdl24.github.io/anua-bi-dashboard/market-archive.html) | [신규 수집 구조와 정책](LIVE_MARKET.md)
+
+최초 실제 공개 API 관측은 4개 브랜드 상품 38개, 성분 8개 문서 90일 720행, 실제 HTML 5개 상품 페이지입니다. Open Prices 대표 SKU 5개에서 가격 기록이 없었으며 판매처 리뷰 API·XML 피드는 승인 대기 상태입니다. Wiki 조회는 제품 수요나 판매량이 아닙니다.
+
+[재현 가능한 코드](ANUA_Live_Market_Source.zip). 공개 시장 데이터는 Open Beauty Facts/Open Prices ODbL 및 Wikimedia CC0입니다. 예약 실행은 서울 오전 6시(UTC 21시)입니다.
+
 ## 바로 보기
 
 [올영세일 대시보드](https://lgdl24.github.io/anua-bi-dashboard/) · [고객의 목소리와 시장 관측](https://lgdl24.github.io/anua-bi-dashboard/market.html)
